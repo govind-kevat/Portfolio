@@ -454,7 +454,7 @@ export default function App() {
     return errors;
   };
 
-  const handleFormSubmit = (e) => {
+  const handleFormSubmit = async (e) => {
     e.preventDefault();
     const errors = validateForm();
     if (Object.keys(errors).length > 0) {
@@ -462,8 +462,22 @@ export default function App() {
       return;
     }
     setFormErrors({});
-    setFormSubmitted(true);
-    setFormData({ name: "", email: "", subject: "", message: "" });
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          message: `Subject: ${formData.subject}\n\n${formData.message}`,
+        }),
+      });
+      if (!response.ok) throw new Error("Message save failed");
+      setFormSubmitted(true);
+      setFormData({ name: "", email: "", subject: "", message: "" });
+    } catch {
+      setFormErrors({ submit: "Message send nahi hua. Please try again." });
+    }
   };
 
   const sectionFade = {
@@ -1174,9 +1188,7 @@ export default function App() {
                             </div>
                             <h3 className="text-2xl font-bold text-white">Message Sent!</h3>
                             <p className="mt-2 max-w-md text-sm text-zinc-400">
-                              Thank you for reaching out. This is a client-side demo confirmation—feel
-                              free to email me directly at{" "}
-                              <span className="text-cyan-300">{PROFILE.email}</span>.
+                              Thank you for reaching out. Your message has been saved.
                             </p>
                             <button
                                 onClick={() => setFormSubmitted(false)}
@@ -1267,6 +1279,9 @@ export default function App() {
                               )}
                             </div>
 
+                            {formErrors.submit && (
+                                <p role="alert" className="text-sm text-rose-400">{formErrors.submit}</p>
+                            )}
                             <button
                                 type="submit"
                                 className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 hover:opacity-95 transition-all"
@@ -1424,3 +1439,4 @@ export default function App() {
       </div>
   );
 }
+
