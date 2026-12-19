@@ -49,7 +49,7 @@ const PROFILE = {
   email: "your.email@example.com",
   linkedin: "https://linkedin.com/in/your-profile",
   github: "https://github.com/your-username",
-  resumeUrl: "#resume-placeholder",
+  resumeUrl: "/Resume.pdf",
 };
 
 const TYPING_ROLES = [
@@ -1371,7 +1371,7 @@ export default function App() {
                     <div>
                       <h3 className="text-xl font-bold text-white">Resume Preview</h3>
                       <p className="text-xs font-mono text-zinc-400 mt-0.5">
-                        Govind_Kevat_Resume.pdf (Placeholder)
+                        Govind_Kevat_Resume.pdf
                       </p>
                     </div>
                     <button
@@ -1397,11 +1397,7 @@ export default function App() {
                       <strong className="text-white">Core Stack:</strong> Java, Python, SQL, OOP, Data
                       Structures, DBMS, Swing, JDBC, MySQL, Git
                     </p>
-                    <div className="mt-4 rounded-xl border border-amber-500/20 bg-amber-500/10 p-3 text-xs text-amber-200">
-                      Tip: Replace <code className="font-mono">resumeUrl</code> in{" "}
-                      <code className="font-mono">App.jsx</code> with your hosted PDF resume link to
-                      enable instant downloading.
-                    </div>
+
                   </div>
 
                   <div className="mt-6 flex items-center justify-end gap-3">
@@ -1413,16 +1409,12 @@ export default function App() {
                     </button>
                     <a
                         href={PROFILE.resumeUrl}
-                        onClick={(e) => {
-                          if (PROFILE.resumeUrl === "#resume-placeholder") {
-                            e.preventDefault();
-                            setResumeModalOpen(false);
-                          }
-                        }}
+                        download="Govind_Kevat_Resume.pdf"
+                        onClick={() => setResumeModalOpen(false)}
                         className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 px-4 py-2 text-sm font-semibold text-white hover:opacity-95"
                     >
                       <Download className="h-4 w-4" />
-                      Okay, Got It
+                      Download Resume
                     </a>
                   </div>
                 </motion.div>
